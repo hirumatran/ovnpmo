@@ -1,11 +1,13 @@
 # OVN PMO – Master Schedule Dashboard
 
-Interactive, view-only dashboard for the Olympus Vietnam OpEx PMO master schedule (JA / VI / EN, desktop + mobile, PDF export).
+Interactive, view-only dashboard for the Olympus Vietnam OpEx PMO (JA / VI / EN, desktop + mobile, PDF export of the open tab).
+
+Tabs: **Main** (executive overview) · **Project Management** (01) · **Continuous Improvement** (02) · **Kaizen New Items** (03) · **OpEx Management** (04) · **PMO Management** (05) · **About**. Each tab has its own link, e.g. `#pm`, `#ci`, `#kaizen`, `#opex`, `#pmo`, `#about`.
 
 ## How it works
 
 ```
-Google Sheets (01-01, 01-03, 04-02, 02-01, 01-04)
+Google Sheets (01-01, 01-03, 01-04, 02-01, 02-02, 03-01, 04-02, 05-02)
    └─ "99_export" tab in each file → File ▸ Share ▸ Publish to web ▸ CSV
         └─ links stored ONLY in the encrypted repo secret SHEETS_CONFIG
              └─ GitHub Action (Sync) → scripts/sync.py → data.json → GitHub Pages
@@ -29,7 +31,7 @@ See the setup steps in the project notes. In short:
 3. Settings ▸ Secrets and variables ▸ Actions ▸ New repository secret `SHEETS_CONFIG`:
 
 ```json
-{"plan":"<01-01 CSV link>","raid":"<01-03 CSV link>","dlog":"<04-02 CSV link>","imp":"<02-01 CSV link>","wact":"<01-04 CSV link>"}
+{"plan":"<01-01>","raid":"<01-03>","wact":"<01-04>","imp":"<02-01>","eff":"<02-02>","new":"<03-01>","dlog":"<04-02>","fmt":"<05-02>"}
 ```
 
 ## Files

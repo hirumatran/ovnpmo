@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>OVN PMO – Schedule Dashboard</title>
+<title>OVN PMO Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,59 +26,10 @@
       <button class="btn" id="pdfBtn" data-i18n="pdf"></button>
     </nav>
   </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
 </header>
 <div class="notice" id="sampleNote" hidden data-i18n="sampleNote"></div>
-
-<main class="wrap">
-  <section id="kpi" class="tiles"></section>
-
-  <section class="sec">
-    <h2><span class="chev">›</span><span data-i18n="alerts"></span></h2>
-    <p class="cap" data-i18n="alertsCap"></p>
-    <div id="alerts"></div>
-  </section>
-
-  <section class="sec">
-    <h2><span class="chev">›</span><span data-i18n="gantt"></span></h2>
-    <div class="ganttbar no-print">
-      <label><input type="checkbox" id="critOnly"> <span data-i18n="critOnly"></span></label>
-      <span class="legend" id="legend"></span>
-    </div>
-    <div class="gantt-scroll"><div id="gantt"></div></div>
-  </section>
-
-  <section class="sec">
-    <h2><span class="chev">›</span><span data-i18n="milestones"></span></h2>
-    <div class="ms-scroll"><div id="milestones"></div></div>
-  </section>
-
-  <section class="sec two">
-    <div>
-      <h2><span class="chev">›</span><span data-i18n="critPath"></span></h2>
-      <div id="crit"></div>
-    </div>
-    <div>
-      <h2><span class="chev">›</span><span data-i18n="risks"></span></h2>
-      <div id="risks"></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <h2><span class="chev">›</span><span data-i18n="actions"></span></h2>
-    <div id="actions"></div>
-  </section>
-
-  <section class="sec two">
-    <div>
-      <h2><span class="chev">›</span><span data-i18n="decisions"></span></h2>
-      <div id="decisions"></div>
-    </div>
-    <div>
-      <h2><span class="chev">›</span><span data-i18n="improvement"></span></h2>
-      <div id="improvement"></div>
-    </div>
-  </section>
-</main>
+<main class="wrap" id="main"></main>
 <footer class="foot"><span data-i18n="footer"></span> · <span id="srcs"></span></footer>
 <script src="i18n.js"></script>
 <script src="app.js"></script>

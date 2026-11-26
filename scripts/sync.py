@@ -7,6 +7,9 @@ Sources (keys of the SHEETS_CONFIG secret, a JSON object of published-CSV URLs):
   dlog  04-02 Decision & Action Log    -> decisions, board actions
   imp   02-01 Improvement Dashboard    -> improvement themes
   wact  01-04 Weekly Action List       -> weekly actions
+  eff   02-02 Improvement Effect       -> effect analysis
+  new   03-01 New Kaizen Themes        -> new themes
+  fmt   05-02 Standard Format Register -> deliverable register
 
 Usage:
   SHEETS_CONFIG='{"plan":"https://...output=csv", ...}' python scripts/sync.py --out _site/data.json
@@ -17,7 +20,7 @@ import argparse, csv, io, json, os, shutil, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 
 ICT = timezone(timedelta(hours=7))
-KEYS = ["plan", "raid", "dlog", "imp", "wact"]
+KEYS = ["plan", "raid", "dlog", "imp", "wact", "eff", "new", "fmt"]
 STATUS = {"未着": "not_started", "進行": "in_progress", "遅延": "delayed", "完了": "done", "保留": "on_hold"}
 
 
@@ -70,7 +73,8 @@ def build(src):
     """src: {key: csv_text}. Returns the dashboard data dict."""
     data = {"generated_at": datetime.now(ICT).isoformat(timespec="minutes"), "sample": False,
             "meta": {}, "tasks": [], "holidays": [], "risks": [], "issues": [], "decisions": [],
-            "board_actions": [], "improvements": [], "weekly_actions": [], "sources": sorted(src)}
+            "board_actions": [], "improvements": [], "weekly_actions": [], "effects": [], "new_themes": [],
+            "deliverables": [], "sources": sorted(src)}
     if "plan" in src:
         b = blocks(src["plan"])
         m = (b.get("m") or [{}])[0]
@@ -116,6 +120,26 @@ def build(src):
                                    "ja": r.get("ja", ""), "vi": r.get("vi", ""), "pic": r.get("pic", ""), "due": r.get("due") or None,
                                    "status": status_code(r.get("status")), "overdue": num(r.get("overdue")) or 0,
                                    "closed": r.get("closed") or None, "link": r.get("link", "")} for r in b.get("w", [])]
+    if "eff" in src:
+        b = blocks(src["eff"])
+        data["effects"] = [{"id": r["id"], "kpi": r.get("kpi", ""), "unit": r.get("unit", ""), "before": num(r.get("before")),
+                            "after": num(r.get("after")), "rate": num(r.get("rate")), "period": r.get("period", ""),
+                            "volume": num(r.get("volume")), "unitcost": num(r.get("unitcost")), "annual": num(r.get("annual")),
+                            "onetime": num(r.get("onetime")), "payback": num(r.get("payback")), "source": r.get("source", "")}
+                           for r in b.get("e", [])]
+    if "new" in src:
+        b = blocks(src["new"])
+        data["new_themes"] = [{"id": r["id"], "date": r.get("date") or None, "source": r.get("source", ""), "area": r.get("area", ""),
+                               "problem": r.get("problem", ""), "idea": r.get("idea", ""), "effect": r.get("effect", ""),
+                               "value": num(r.get("value")), "impact": num(r.get("impact")), "feas": num(r.get("feas")),
+                               "effort": num(r.get("effort")), "score": num(r.get("score")), "group": r.get("group", ""),
+                               "proposer": r.get("proposer", ""), "decision": r.get("decision", "")} for r in b.get("n", [])]
+    if "fmt" in src:
+        b = blocks(src["fmt"])
+        data["deliverables"] = [{"docno": r["docno"], "ja": r.get("ja", ""), "vi": r.get("vi", ""), "purpose": r.get("purpose", ""),
+                                 "type": r.get("type", ""), "freq": r.get("freq", ""), "owner": r.get("owner", ""),
+                                 "folder": (r.get("folder", "") or "")[:2], "ver": r.get("ver", ""), "status": r.get("status", ""),
+                                 "file": r.get("file", "")} for r in b.get("f", [])]
     data["sample"] = any(t.get("sample") for t in data["tasks"])
     return data
 
@@ -149,7 +173,7 @@ def main():
                     print(f"ERROR fetching {k}: {type(e).__name__}", file=sys.stderr)
     data = build(src)
     json.dump(data, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"wrote {a.out}: {len(data['tasks'])} tasks, {len(data['risks'])} risks, {len(data['weekly_actions'])} weekly actions")
+    print(f"wrote {a.out}: " + ", ".join(f"{k}={len(v)}" for k, v in data.items() if isinstance(v, list) and k != 'sources'))
 
 
 if __name__ == "__main__":

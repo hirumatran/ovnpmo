@@ -30,7 +30,7 @@ a{color:var(--brand)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .two > div{min-width:0}
 /* KPI tiles */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .tile{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;background:#fff}
 .tile .k{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.5px}
 .tile .v{font-size:30px;font-weight:700;color:var(--ink);line-height:1.3;margin-top:4px}
@@ -114,3 +114,54 @@ summary{cursor:pointer;color:var(--brand);font-weight:700}
   .two{grid-template-columns:1fr 1fr}
   a.btn{display:none}
 }
+
+/* tabs */
+.tabs{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.tabs a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:10px 14px;border-bottom:3px solid transparent;opacity:.85;white-space:nowrap}
+.tabs a:hover{opacity:1}
+.tabs a.on{opacity:1;font-weight:700;border-bottom-color:var(--accent)}
+.ptitle{margin:0 0 20px}
+.ptitle .eyebrow{color:var(--brand);font-size:13px;font-weight:700;letter-spacing:1px}
+.ptitle h2{margin:2px 0 0;font-size:26px;color:var(--ink);line-height:1.4}
+a.tile{text-decoration:none;color:inherit;display:block}
+a.tile:hover{border-color:var(--brand)}
+.sec h2 .more{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;border-top:3px solid var(--brand)}
+.card:hover{background:var(--surface)}
+.card .k{font-size:12px;color:var(--muted);line-height:1.5}
+.card .t{font-size:17px;font-weight:700;color:var(--ink);margin:2px 0 8px;line-height:1.4}
+.card .ln{display:flex;justify-content:space-between;font-size:13px;line-height:1.8;border-top:1px solid var(--surface-2)}
+.card .ln b{color:var(--brand)}
+.card .go{margin-top:8px;font-size:13px;font-weight:700;color:var(--brand)}
+.pbar{display:inline-block;width:60px;height:8px;background:var(--surface-2);vertical-align:middle;border-radius:1px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--brand)}
+.hbars{border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px}
+.hb{display:flex;align-items:center;gap:10px;font-size:13px;line-height:2}
+.hb .hl{width:80px;color:var(--body)}
+.hbar{flex:1;height:10px;background:var(--surface)}
+.hbar i{display:block;height:100%;background:var(--brand)}
+.hb b{width:24px;text-align:right;color:var(--brand)}
+td .sub{font-size:12px;color:var(--muted)}
+.mxwrap{border:1px solid var(--border);border-radius:var(--radius);padding:12px;max-width:520px}
+.mx{width:100%;height:auto;font-family:var(--font)}
+.mx .ax{font-size:11px;fill:var(--muted)}
+.mx .axl{font-size:12px;fill:var(--brand);font-weight:700}
+.mx .ql{font-size:11px;fill:var(--muted);font-weight:700}
+.mx .pt{font-size:11px;fill:var(--ink)}
+/* about */
+.about{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
+.prof{background:var(--brand);color:#fff;border-radius:var(--radius);padding:24px}
+.prof .eyebrow{opacity:.85}
+.prof .nm{font-size:24px;font-weight:700;line-height:1.4;margin-top:6px}
+.prof .rl{font-size:14px;opacity:.9;line-height:1.6;margin-top:4px}
+.prof .mt{margin-top:14px;padding-top:12px;border-top:3px solid var(--accent);font-weight:700;font-size:14px;line-height:1.6}
+.prof .ct{margin-top:20px;display:flex;flex-direction:column;gap:4px}
+.prof .ct .k{font-size:12px;font-weight:700;letter-spacing:1px;opacity:.85}
+.prof .ct a{color:#fff;font-size:14px;text-decoration:none;word-break:break-all}
+.prof .ct a:hover{text-decoration:underline}
+.ab-body .lead{font-size:16px;line-height:2;margin:0}
+.ab-body ul{margin:0;padding-left:20px;line-height:1.9}
+.h3{font-size:16px;color:var(--ink);margin:16px 0 4px}
+@media (max-width:900px){ .about{grid-template-columns:1fr} .tabs{padding:0 12px} .tabs a{padding:10px 10px;font-size:13px} }
+@media print{ .tabs{display:none} a.tile,.card{break-inside:avoid} .about{grid-template-columns:260px 1fr} }
