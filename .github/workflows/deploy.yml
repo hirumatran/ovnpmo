@@ -1,0 +1,51 @@
+# Sync the published Google Sheets (99_export tabs) and deploy the dashboard to GitHub Pages.
+# Run it from the dashboard's "Sync" button (opens this workflow) -> "Run workflow".
+# The CSV links live only in the encrypted repository secret SHEETS_CONFIG; they are never committed or shown.
+name: Sync & deploy dashboard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  # Optional automatic sync, e.g. weekdays 07:00 Vietnam time (00:00 UTC). Remove the '#' to enable.
+  # schedule:
+  #   - cron: "0 0 * * 1-5"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site
+        env:
+          SHEETS_CONFIG: ${{ secrets.SHEETS_CONFIG }}
+        run: |
+          mkdir -p _site
+          cp -r web/. _site/
+          python scripts/sync.py --out _site/data.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
