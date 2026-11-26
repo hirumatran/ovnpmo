@@ -38,7 +38,7 @@ window.I18N = {
     kpis: [["SPI", "出来高÷計画値", "≥0.95"], ["ゲート遵守率", "計画日通過数÷到来数", "100%"], ["アクション期限遵守率", "期限内完了÷期限到来", "≥90%"],
            ["高リスク件数", "スコア≥15のオープン件数", "減少傾向"], ["改善テーマ平均達成率", "Σ達成率÷テーマ数", "OVNCと合意"], ["年間改善効果", "Σ年間効果(VND)", "OVNCと合意"]],
     about: {
-      name: "チャン・ソン・タイン（Trần Sơn Thành）", role: "Operational Excellence PMO · OVNC（業務委託）",
+      name: "チャン・ソン・タイン（Trần Sơn Thành）", role: "プロジェクトマネージャー・実務経験8年",
       motto: "Resilience – Reliability – Responsibility",
       summary: "メカトロニクス出身。日本（岐阜）の自動包装ライン設計から始まり、プロジェクトマネージャーとして米国・欧州・日本・中東の顧客向けに製鉄・発電（HRSG）・化学プラント設備のプロジェクトを担当。15件・総額約2,300万USDの案件で品質・コスト・納期を管理し、製造現場でKaizenによる生産能力向上を推進。",
       strengthsT: "強み", strengths: ["プロジェクト計画・進捗管理（MS Project）", "コスト見積・リスク評価・変更交渉", "不適合対応・是正予防処置（CAPA）", "Kaizen・現場改善", "海外顧客との技術調整（日・英）"],
@@ -86,7 +86,7 @@ window.I18N = {
     kpis: [["SPI", "EV ÷ PV", "≥0.95"], ["Gate đúng hạn", "Số gate qua đúng hạn ÷ đến hạn", "100%"], ["Hành động đúng hạn", "Hoàn thành đúng hạn ÷ đến hạn", "≥90%"],
            ["Số rủi ro cao", "Rủi ro mở ≥15 điểm", "Giảm dần"], ["% đạt TB chủ đề cải tiến", "Σ% đạt ÷ số chủ đề", "Thống nhất với OVNC"], ["Hiệu quả cải tiến/năm", "Σ hiệu quả (VND)", "Thống nhất với OVNC"]],
     about: {
-      name: "Trần Sơn Thành", role: "Operational Excellence PMO · OVNC (hợp đồng dịch vụ)",
+      name: "Trần Sơn Thành", role: "Quản lý dự án · 8 năm kinh nghiệm",
       motto: "Resilience – Reliability – Responsibility",
       summary: "Kỹ sư Cơ điện tử. Bắt đầu từ thiết kế dây chuyền đóng gói tự động tại Nhật Bản (Gifu), sau đó làm Quản lý dự án thiết bị cho ngành thép, năng lượng (HRSG) và hóa chất cho khách hàng Mỹ, châu Âu, Nhật Bản và Trung Đông. Quản lý 15 dự án, tổng giá trị khoảng 23 triệu USD về chất lượng, chi phí, tiến độ; thúc đẩy Kaizen để nâng năng lực sản xuất.",
       strengthsT: "Thế mạnh", strengths: ["Lập kế hoạch & kiểm soát tiến độ (MS Project)", "Dự toán chi phí, đánh giá rủi ro, đàm phán thay đổi", "Xử lý không phù hợp, CAPA", "Kaizen & cải tiến hiện trường", "Phối hợp kỹ thuật với khách hàng quốc tế (Nhật, Anh)"],
@@ -134,7 +134,7 @@ window.I18N = {
     kpis: [["SPI", "EV ÷ PV", "≥0.95"], ["Gate on-time rate", "Gates passed on plan ÷ gates due", "100%"], ["Action on-time rate", "Closed on time ÷ actions due", "≥90%"],
            ["High risks", "Open risks scoring ≥15", "Decreasing"], ["Avg. theme achievement", "Σ achievement ÷ themes", "Agree with OVNC"], ["Annual improvement effect", "Σ annual effect (VND)", "Agree with OVNC"]],
     about: {
-      name: "Tran Son Thanh", role: "Operational Excellence PMO · OVNC (service contract)",
+      name: "Tran Son Thanh", role: "Project Manager with 8 years of experience",
       motto: "Resilience – Reliability – Responsibility",
       summary: "Mechatronics engineer. Started by designing automatic packaging lines in Japan (Gifu), then managed equipment projects for steel, power (HRSG) and chemical plants for clients in the US, Europe, Japan and the Middle East. Delivered 15 projects worth about USD 23 million on quality, cost and schedule, and drove Kaizen to raise shop-floor capacity.",
       strengthsT: "Strengths", strengths: ["Project planning & schedule control (MS Project)", "Cost estimation, risk assessment, change negotiation", "Non-conformity handling & CAPA", "Kaizen & shop-floor improvement", "Technical coordination with international clients (JA, EN)"],
